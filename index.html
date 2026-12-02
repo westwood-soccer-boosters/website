@@ -303,6 +303,7 @@ button.day:hover{background:var(--line)}
 .names .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .names img{flex:none;width:88px;height:72px;object-fit:contain;background:#fff;border-radius:6px;padding:4px}
 .names span{color:var(--muted);font-size:.9rem}
+.names .perk{align-self:flex-start;margin-top:4px;font-style:normal;font-size:.82rem;font-weight:700;color:var(--fg);border:1px solid var(--primary);border-left-width:4px;border-radius:4px;padding:3px 8px}
 .tiers-head{font-size:1.4rem;margin:8px 0 12px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .tier{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;border-top:6px solid var(--tc)}
@@ -680,9 +681,11 @@ function renderNext(){
   <div class="clock"><div><b>${days}</b><small>Days</small></div><div><b>${hrs}</b><small>Hours</small></div><div><b>${mins}</b><small>Minutes</small></div></div>`;
 }
 // Sponsors: add {name:"Business Name", tier:"warrior"|"orange"|"white", url:"https://...", logo:"logo file"} as they sign on.
+// Optional perk:"..." shows a "Player perk" badge (e.g. a player discount) under a White Level sponsor.
 // Warrior and Orange include logo + business link on the website; White is listed by name.
 const SPONSORS=[
   {name:"Dimensional Roofing & Diagnostics", tier:"white", url:"https://dimensionalrfg.com/", logo:"sponsors/dimensional-roofing.png", slogan:"Dimensional Roofing: Your Trusted Texas Roofer!"},
+  {name:"Everbowl", tier:"white", url:"https://www.everbowl.com/", logo:"sponsors/everbowl.png", slogan:"Craft Superfood", perk:"Westwood soccer players get 10% off all orders during the season"},
   {name:"FASTSIGNS", tier:"warrior", url:"https://www.fastsigns.com/anderson-mill-austin-tx/", logo:"sponsors/fastsigns.png", slogan:"Burnet Rd • Anderson Mill • Leander-Cedar Park • Georgetown"},
   {name:"Burk Family Dentistry", tier:"orange", url:"https://www.burkfamilydentistry.com", logo:"sponsors/burk-family-dentistry.png", slogan:"Be the reason someone smiles today!"},
   {name:"Capital Cruises", tier:"orange", url:"https://capitalcruises.com", logo:"sponsors/capital-cruises.png", bg:"#000", slogan:"Lake events for all occasions! Conveniently located in downtown Austin!"},
@@ -704,7 +707,7 @@ function renderSponsors(){
     h+=`<div class="tier-block"><div class="tier-label">${t.name}</div><div class="sponsors ${t.id}">${list.map(tile).join("")}${(t.id==="orange"||list.length<2)?open(t):""}</div></div>`;
   });
   const whites=SPONSORS.filter(s=>s.tier==="white");
-  if(whites.length)h+=`<div class="tier-block"><div class="tier-label">White Level</div><ul class="names">${whites.map(s=>`<li class="${s.logo?"has-logo":""}">${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)} logo">`:""}<div class="nm"><b>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b>${s.slogan?`<span>${esc(s.slogan)}</span>`:""}</div></li>`).join("")}</ul></div>`;
+  if(whites.length)h+=`<div class="tier-block"><div class="tier-label">White Level</div><ul class="names">${whites.map(s=>`<li class="${s.logo?"has-logo":""}">${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)} logo">`:""}<div class="nm"><b>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b>${s.slogan?`<span>${esc(s.slogan)}</span>`:""}${s.perk?`<em class="perk">Player perk: ${esc(s.perk)}</em>`:""}</div></li>`).join("")}</ul></div>`;
   document.getElementById("sponsor-wall").innerHTML=h;
   const wars=SPONSORS.filter(s=>s.tier==="warrior"), wb=document.getElementById("warrior-band");
   if(wars.length){
