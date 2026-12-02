@@ -22,7 +22,7 @@ This repository is the live site at https://wwsboosters.org, published by GitHub
 
 ## Rules
 - Keep it accessible (WCAG 2.1 AA) and phone-friendly: alt text on every image, no auto-moving carousels, colors from the CSS tokens at the top of the style block, light and dark themes both working.
-- The team app is the source of truth for game times. Keep both "Team families" notices.
+- Stack Team App is the source of truth for game times. Keep the orange "Team families" notice at the top of the page (under the Warrior sponsor band); the one under the schedule was removed on purpose.
 - Never put the SignUpGenius committee access code, passwords or personal phone numbers on the site or in this repository (it’s public).
 - Don’t add a card whose link is a placeholder (`href="#"`); leave it out until the real link exists.
 - After editing, sanity-check the script (no syntax errors), then commit with a short plain-English message and push to `main`. Tell the user what changed in one or two sentences.
