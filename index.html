@@ -202,6 +202,11 @@ button.day:hover{background:var(--line)}
 .fa-text b{color:#ffd9bf}
 .lnk.static{cursor:default}
 .lnk.static:hover{border-color:var(--line);transform:none}
+.app-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto}
+.app-links a{font-weight:700;color:var(--primary);font-size:.85rem;text-underline-offset:3px}
+.app-links a span{color:inherit;font-size:inherit}
+:root[data-theme="dark"] .app-links a{color:var(--varsity)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .app-links a{color:var(--varsity)}}
 /* results */
 .record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
 @media (max-width:520px){.record{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -425,7 +430,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="lnk" href="https://team-sponsorship-2026-copy-25932.cheddarup.com" target="_blank" rel="noopener"><b>Become a Sponsor</b><span>Corporate and community partner sponsorships for local businesses.</span><em>Sponsor the Warriors <span aria-hidden="true">→</span></em></a>
       <a class="lnk" href="https://2027-kick-off-dinner-copy.cheddarup.com" target="_blank" rel="noopener"><b>Kick-Off Dinner Tickets</b><span>Thursday, Dec 10, 6–8 PM in the Westwood Cafeteria. Sign up and pay on Cheddar Up.</span><em>Get tickets <span aria-hidden="true">→</span></em></a>
       <a class="lnk" href="#signups"><b>Volunteer</b><span>Concessions, team dinners, coaches’ meals and committees. Every sign-up is listed below.</span><em>See volunteer sign-ups <span aria-hidden="true">↓</span></em></a>
-      <div class="lnk static"><b>Stack Team App</b><span>RSVPs, reminders, team chat and game-day updates live in Stack Team App. Check there first, especially if something here doesn’t match.</span><em>Ask your coach for the invite</em></div>
+      <div class="lnk static" id="team-app"><b>Stack Team App</b><span>RSVPs, reminders, team chat and game-day updates live in Stack Team App. Download the app, search for “Westwood Women’s Soccer” and request to join.</span><div class="app-links"><a href="https://www.teamapp.com/ios-app" target="_blank" rel="noopener">iPhone app <span aria-hidden="true">→</span></a><a href="https://www.teamapp.com/android-app" target="_blank" rel="noopener">Android app <span aria-hidden="true">→</span></a><a href="https://westwoodwomenssoccer.teamapp.com?_webpage=v1" target="_blank" rel="noopener">Web version <span aria-hidden="true">→</span></a></div></div>
       <a class="lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSfAwgeUz1jByMAnsikXa-u4PCDgait42lfF33AfzZX8-jUCWw/viewform" target="_blank" rel="noopener"><b>Submit a Reimbursement</b><span>Paid for something for the team or booster club? Send your receipt to the treasurer.</span><em>Open reimbursement form <span aria-hidden="true">→</span></em></a>
       <a class="lnk" href="https://www.instagram.com/westwoodgirlssocceratx/" target="_blank" rel="noopener"><b>Instagram</b><span>Game-day photos, highlights and announcements.</span><em>Follow @westwoodgirlssocceratx <span aria-hidden="true">→</span></em></a>
       <a class="lnk" href="https://x.com/WWGirlsSoccer" target="_blank" rel="noopener"><b>Twitter / X</b><span>Live game updates, scores and team news.</span><em>Follow @WWGirlsSoccer <span aria-hidden="true">→</span></em></a>
