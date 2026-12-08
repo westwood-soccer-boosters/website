@@ -786,7 +786,7 @@ function renderSponsors(){
   const wars=SPONSORS.filter(s=>s.tier==="warrior"), wb=document.getElementById("warrior-band");
   if(wars.length){
     wb.hidden=false;
-    wb.innerHTML=`<div class="wrap"><p class="wb-label">Thank you to our Warrior Level sponsors</p><div class="wb-logos">${wars.map(s=>`<a class="wb-logo" href="${esc(s.url||SPONSOR_URL)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}<span class="sr-only"> (opens in a new tab)</span></a>`).join("")}</div><a class="wb-cta" href="#sponsors">Become a sponsor <span aria-hidden="true">→</span></a></div>`;
+    wb.innerHTML=`<div class="wrap"><p class="wb-label">Thank you to our Warrior Level sponsors</p><div class="wb-logos">${wars.map(s=>(s.url?`<a class="wb-logo" href="${esc(s.url)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}<span class="sr-only"> (opens in a new tab)</span></a>`:`<div class="wb-logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</div>`)).join("")}</div><a class="wb-cta" href="#sponsors">Become a sponsor <span aria-hidden="true">→</span></a></div>`;
   }
   document.getElementById("tiers").innerHTML=TIERS.map(t=>`<div class="tier ${t.id}"><h4>${t.name}</h4><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${p}</li>`).join("")}</ul><a href="${SPONSOR_URL}" target="_blank" rel="noopener">Sponsor at this level <span aria-hidden="true">→</span></a></div>`).join("");
 }
