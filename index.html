@@ -761,6 +761,7 @@ const SPONSORS=[
   {name:"Burk Family Dentistry", tier:"orange", url:"https://www.burkfamilydentistry.com", logo:"sponsors/burk-family-dentistry.png", slogan:"Be the reason someone smiles today!"},
   {name:"Capital Cruises", tier:"orange", url:"https://capitalcruises.com", logo:"sponsors/capital-cruises.png", bg:"#000", slogan:"Lake events for all occasions! Conveniently located in downtown Austin!"},
   {name:"Austin Orthodontics: Seth R. Briggs DDS", tier:"orange", url:"https://austinorthodontics.com/", logo:"sponsors/austin-orthodontics.png", slogan:"Happy & Healthy Smiles Start Here"},
+  {name:"Speedy Mart", tier:"orange", url:"", logo:"sponsors/speedy-mart.png", bg:"#E63420", slogan:"Proud sponsor of Westwood Women’s Soccer"},
   {name:"First Touch Soccer Academy", tier:"orange", url:"https://www.firsttouchaustin.com/", logo:"sponsors/first-touch-soccer-academy.png", slogan:"First Touch Soccer Academy of Austin — Where every first touch builds elite athletes and unbreakable teammates. Proud sponsors of Westwood Women’s Soccer"}
 ];
 const SPONSOR_URL="https://team-sponsorship-2026-copy-25932.cheddarup.com";
@@ -806,7 +807,7 @@ function renderSpotlight(){
   }
   el.className="spotlight";
   const url=s.url||SPONSOR_URL;
-  el.innerHTML=`<div class="spot-logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)} logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>`:`<b aria-hidden="true">${esc(s.name)}</b>`}</div><div style="min-width:0"><div class="eyebrow">Featured partner of the week</div><p class="spot-name">${esc(s.name)}</p>${s.slogan?`<p class="spot-line">${esc(s.slogan)}</p>`:`<p class="spot-line">Thank you for supporting Westwood Women’s Soccer.</p>`}</div><a class="spot-cta" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(s.name)} <span aria-hidden="true">→</span></a>`;
+  el.innerHTML=`<div class="spot-logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)} logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>`:`<b aria-hidden="true">${esc(s.name)}</b>`}</div><div style="min-width:0"><div class="eyebrow">Featured partner of the week</div><p class="spot-name">${esc(s.name)}</p>${s.slogan?`<p class="spot-line">${esc(s.slogan)}</p>`:`<p class="spot-line">Thank you for supporting Westwood Women’s Soccer.</p>`}</div><a class="spot-cta" href="${esc(url)}" target="_blank" rel="noopener">${s.url?`Visit ${esc(s.name)}`:"Become a partner"} <span aria-hidden="true">→</span></a>`;
 }
 renderSpotlight();
 // Results: add "date|team":"our score-their score" after each game, e.g. "2026-12-11|varsity":"3-1".
