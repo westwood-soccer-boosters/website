@@ -816,7 +816,9 @@ function renderSpotlight(){
 renderSpotlight();
 // Results: add "date|team":"our score-their score" after each game, e.g. "2026-12-11|varsity":"3-1".
 // Scrimmages show in the list but don't count toward the record.
-const RESULTS={};
+const RESULTS={
+  "2026-12-11|jv":"2-1"
+};
 let resTeam="varsity";
 const isScrim=e=>/Scrimmage/.test(e.title);
 const isDistrict=e=>(e.ha==="Home"||e.ha==="Away")&&!isScrim(e)&&e.d>="2027-01-22"&&e.d<="2027-03-09";
