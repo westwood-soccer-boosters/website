@@ -467,7 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="links">
       <a class="lnk" href="https://team-booster-2026-2027.cheddarup.com" target="_blank" rel="noopener"><b>Pay Dues &amp; Fees</b><span>Pay your booster fees and order yard signs on Cheddar Up.</span><em>Open Cheddar Up <span aria-hidden="true">→</span></em></a>
       <div class="lnk static" id="team-app"><b>Stack Team App</b><span>RSVPs, reminders, team chat and game-day updates live in Stack Team App. Download the app, search for “Westwood Women’s Soccer” and request to join.</span><div class="app-links"><a href="https://www.teamapp.com/ios-app" target="_blank" rel="noopener">iPhone app <span aria-hidden="true">→</span></a><a href="https://www.teamapp.com/android-app" target="_blank" rel="noopener">Android app <span aria-hidden="true">→</span></a><a href="https://westwoodwomenssoccer.teamapp.com?_webpage=v1" target="_blank" rel="noopener">Web version <span aria-hidden="true">→</span></a></div></div>
-      <a class="lnk" href="https://team-sponsorship-2026-copy-25932.cheddarup.com" target="_blank" rel="noopener"><b>Become a Sponsor</b><span>Corporate and community partner sponsorships for local businesses.</span><em>Sponsor the Warriors <span aria-hidden="true">→</span></em></a>
+      <a class="lnk" href="mailto:wwsbooster@gmail.com?subject=Sponsoring%20Westwood%20Women%E2%80%99s%20Soccer"><b>Become a Sponsor</b><span>Local businesses: email the board at wwsbooster@gmail.com to sponsor the team.</span><em>Email the board <span aria-hidden="true">→</span></em></a>
       <a class="lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSfAwgeUz1jByMAnsikXa-u4PCDgait42lfF33AfzZX8-jUCWw/viewform" target="_blank" rel="noopener"><b>Submit a Reimbursement</b><span>Paid for something for the team or booster club? Send your receipt to the treasurer.</span><em>Open reimbursement form <span aria-hidden="true">→</span></em></a>
     </div>
     <div class="yardsign" id="yard-signs">
@@ -768,7 +768,9 @@ const SPONSORS=[
   {name:"Good Life Counseling Austin", tier:"orange", url:"https://www.goodlifecounselingaustin.com/", logo:"sponsors/good-life-counseling.png", slogan:"Proud sponsor of Westwood Women’s Soccer"},
   {name:"First Touch Soccer Academy", tier:"orange", url:"https://www.firsttouchaustin.com/", logo:"sponsors/first-touch-soccer-academy.png", slogan:"First Touch Soccer Academy of Austin — Where every first touch builds elite athletes and unbreakable teammates. Proud sponsors of Westwood Women’s Soccer"}
 ];
-const SPONSOR_URL="https://team-sponsorship-2026-copy-25932.cheddarup.com";
+// Cheddar Up sponsorship page, taken off the site Dec 2026 so parents don't pay there by mistake:
+// https://team-sponsorship-2026-copy-25932.cheddarup.com
+const SPONSOR_URL="mailto:wwsbooster@gmail.com?subject=Sponsoring%20Westwood%20Women%E2%80%99s%20Soccer";
 const TIERS=[
   {id:"warrior",name:"Warrior Level",price:"$750",perks:["Slogan announced at 7 home games and on social media","7 social media shout-outs","Logo on the sponsor fence and team website, with a link to your business","Featured Partner of the Week on the team website","Free admission to Sponsor Night","Signed varsity team poster"]},
   {id:"orange",name:"Orange Level",price:"$500",perks:["Slogan announced at 4 home games","4 social media shout-outs","Logo on the sponsor fence and team website, with a link to your business","Featured Partner of the Week on the team website","Free admission to Sponsor Night","Signed varsity team poster"]},
@@ -776,7 +778,7 @@ const TIERS=[
 ];
 function renderSponsors(){
   const tile=s=>s.url?`<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</a>`:`<div class="sp sp-nolink"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</div>`;
-  const open=t=>`<a class="sp open" href="${SPONSOR_URL}" target="_blank" rel="noopener"><b>Your logo here</b><span>${t.name} · ${t.price} <span aria-hidden="true">→</span></span></a>`;
+  const open=t=>`<a class="sp open" href="${SPONSOR_URL}"><b>Your logo here</b><span>${t.name} · ${t.price} <span aria-hidden="true">→</span></span></a>`;
   let h="";
   TIERS.slice(0,2).forEach(t=>{
     const list=SPONSORS.filter(s=>s.tier===t.id);
@@ -790,7 +792,7 @@ function renderSponsors(){
     wb.hidden=false;
     wb.innerHTML=`<div class="wrap"><p class="wb-label">Thank you to our Warrior Level sponsors</p><div class="wb-logos">${wars.map(s=>(s.url?`<a class="wb-logo" href="${esc(s.url)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}<span class="sr-only"> (opens in a new tab)</span></a>`:`<div class="wb-logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</div>`)).join("")}</div><a class="wb-cta" href="#sponsors">Become a sponsor <span aria-hidden="true">→</span></a></div>`;
   }
-  document.getElementById("tiers").innerHTML=TIERS.map(t=>`<div class="tier ${t.id}"><h4>${t.name}</h4><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${p}</li>`).join("")}</ul><a href="${SPONSOR_URL}" target="_blank" rel="noopener">Sponsor at this level <span aria-hidden="true">→</span></a></div>`).join("");
+  document.getElementById("tiers").innerHTML=TIERS.map(t=>`<div class="tier ${t.id}"><h4>${t.name}</h4><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${p}</li>`).join("")}</ul><a href="${SPONSOR_URL}">Email the board to sponsor <span aria-hidden="true">→</span></a></div>`).join("");
 }
 renderSponsors();
 // Featured Partner of the Week: rotates every Monday through Warrior and Orange sponsors
@@ -806,7 +808,7 @@ function renderSpotlight(){
   if(!s&&pool.length)s=pool[Math.floor(ws.getTime()/6048e5)%pool.length];
   if(!s){
     el.className="spotlight open";
-    el.innerHTML=`<div class="spot-logo" aria-hidden="true"><b>Your logo</b></div><div style="min-width:0"><div class="eyebrow">Featured partner of the week</div><p class="spot-name">Your business here</p><p class="spot-line">Warrior and Orange Level sponsors rotate through this spot all season.</p></div><a class="spot-cta" href="${SPONSOR_URL}" target="_blank" rel="noopener">Become a partner <span aria-hidden="true">→</span></a>`;
+    el.innerHTML=`<div class="spot-logo" aria-hidden="true"><b>Your logo</b></div><div style="min-width:0"><div class="eyebrow">Featured partner of the week</div><p class="spot-name">Your business here</p><p class="spot-line">Warrior and Orange Level sponsors rotate through this spot all season.</p></div><a class="spot-cta" href="${SPONSOR_URL}">Become a partner <span aria-hidden="true">→</span></a>`;
     return;
   }
   el.className="spotlight";
