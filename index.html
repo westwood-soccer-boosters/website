@@ -263,7 +263,7 @@ button.day:hover{background:var(--line)}
 .warrior-band .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .wb-label{margin:0;font-family:var(--display);text-transform:uppercase;font-weight:800;font-size:1.05rem;letter-spacing:.04em;line-height:1.1;max-width:15ch}
 .wb-logos{display:flex;flex-wrap:wrap;gap:12px;flex:1;min-width:0}
-.wb-logo{display:grid;place-items:center;height:84px;width:260px;max-width:100%;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:border-color .15s}
+.wb-logo{display:grid;place-items:center;height:84px;width:220px;max-width:100%;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:border-color .15s}
 .wb-logo:hover{border-color:var(--primary)}
 .wb-logo img{display:block;width:100%;height:68px;object-fit:contain}
 .wb-logo b{font-family:var(--display);text-transform:uppercase;font-size:1.2rem;color:#141110}
@@ -761,6 +761,7 @@ function renderNext(){
 // Optional perk:"..." shows a "Player perk" badge (e.g. a player discount) under a White Level sponsor.
 // Warrior and Orange include logo + business link on the website; White is listed by name.
 const SPONSORS=[
+  {name:"Christensen Group Insurance", tier:"warrior", url:"https://www.christensengroup.com/team/rafael-solis", logo:"sponsors/christensen-group.png", slogan:""},
   {name:"Shannon McCluskey", tier:"warrior", url:"http://www.makingtexashome.com/", logo:"sponsors/shannon-mccluskey.png", slogan:"Your Realtor Making Texas Home with Pacesetter Properties"},
   {name:"Dimensional Roofing & Diagnostics", tier:"white", url:"https://dimensionalrfg.com/", logo:"sponsors/dimensional-roofing.png", slogan:"Dimensional Roofing: Your Trusted Texas Roofer!"},
   {name:"Everbowl Anderson Mill", tier:"white", url:"https://www.everbowl.com/acai-bowl-locations/austin-anderson-mill", logo:"sponsors/everbowl.png", slogan:"Craft Superfood • 13429 N US Hwy 183, Suite 110", perk:"Westwood soccer players get 10% off all orders at the Anderson Mill store during the season"},
