@@ -312,6 +312,9 @@ button.day:hover{background:var(--line)}
 .names span{color:var(--muted);font-size:.9rem}
 .names .perk{align-self:flex-start;margin-top:4px;font-style:normal;font-size:.82rem;font-weight:700;color:var(--fg);border:1px solid var(--primary);border-left-width:4px;border-radius:4px;padding:3px 8px}
 .tiers-head{font-size:1.4rem;margin:8px 0 12px}
+.tiers-note{margin:-4px 0 14px;max-width:70ch;color:var(--muted)}
+.tiers-note b{color:var(--fg)}
+.tiers-note a{color:var(--fg);font-weight:700}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .tier{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;border-top:6px solid var(--tc)}
 .tier.warrior{--tc:var(--black)}.tier.orange{--tc:var(--primary)}.tier.white{--tc:var(--line)}
@@ -516,6 +519,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sec-head"><div><div class="eyebrow">Corporate &amp; community partners</div><h2>Thank You to Our Sponsors</h2></div></div>
     <div id="sponsor-wall"></div>
     <h3 class="tiers-head">Become a Warriors partner</h3>
+    <p class="tiers-note"><b>For local businesses.</b> Choose a level below to sponsor on Cheddar Up. <b>Parents:</b> this is not where booster dues go. <a href="https://team-booster-2026-2027.cheddarup.com" target="_blank" rel="noopener">Pay booster dues here</a>.</p>
     <div class="tiers" id="tiers"></div>
   </div>
 </section>
@@ -770,6 +774,7 @@ const SPONSORS=[
 ];
 // Cheddar Up sponsorship page, taken off the site Dec 2026 so parents don't pay there by mistake:
 // https://team-sponsorship-2026-copy-25932.cheddarup.com
+const SPONSOR_PAY_URL="https://team-sponsorship-2026-copy-25932.cheddarup.com"; // Cheddar Up business sponsorship page: used ONLY in the Sponsors section (tier cards + "Your logo here")
 const SPONSOR_URL="mailto:wwsbooster@gmail.com?subject=Sponsoring%20Westwood%20Women%E2%80%99s%20Soccer";
 const TIERS=[
   {id:"warrior",name:"Warrior Level",price:"$750",perks:["Slogan announced at 7 home games and on social media","7 social media shout-outs","Logo on the sponsor fence and team website, with a link to your business","Featured Partner of the Week on the team website","Free admission to Sponsor Night","Signed varsity team poster"]},
@@ -778,7 +783,7 @@ const TIERS=[
 ];
 function renderSponsors(){
   const tile=s=>s.url?`<a class="sp" href="${esc(s.url)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</a>`:`<div class="sp sp-nolink"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</div>`;
-  const open=t=>`<a class="sp open" href="${SPONSOR_URL}"><b>Your logo here</b><span>${t.name} · ${t.price} <span aria-hidden="true">→</span></span></a>`;
+  const open=t=>`<a class="sp open" href="${SPONSOR_PAY_URL}" target="_blank" rel="noopener"><b>Your logo here</b><span>${t.name} · ${t.price} <span aria-hidden="true">→</span></span></a>`;
   let h="";
   TIERS.slice(0,2).forEach(t=>{
     const list=SPONSORS.filter(s=>s.tier===t.id);
@@ -792,7 +797,7 @@ function renderSponsors(){
     wb.hidden=false;
     wb.innerHTML=`<div class="wrap"><p class="wb-label">Thank you to our Warrior Level sponsors</p><div class="wb-logos">${wars.map(s=>(s.url?`<a class="wb-logo" href="${esc(s.url)}" target="_blank" rel="noopener"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}<span class="sr-only"> (opens in a new tab)</span></a>`:`<div class="wb-logo"${s.bg?` style="background:${esc(s.bg)}"`:""}>${s.logo?`<img src="${esc(s.logo)}" alt="${esc(s.name)}">`:`<b>${esc(s.name)}</b>`}</div>`)).join("")}</div><a class="wb-cta" href="#sponsors">Become a sponsor <span aria-hidden="true">→</span></a></div>`;
   }
-  document.getElementById("tiers").innerHTML=TIERS.map(t=>`<div class="tier ${t.id}"><h4>${t.name}</h4><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${p}</li>`).join("")}</ul><a href="${SPONSOR_URL}">Email the board to sponsor <span aria-hidden="true">→</span></a></div>`).join("");
+  document.getElementById("tiers").innerHTML=TIERS.map(t=>`<div class="tier ${t.id}"><h4>${t.name}</h4><div class="price">${t.price}</div><ul>${t.perks.map(p=>`<li>${p}</li>`).join("")}</ul><a href="${SPONSOR_PAY_URL}" target="_blank" rel="noopener">Sponsor at this level <span aria-hidden="true">→</span></a></div>`).join("");
 }
 renderSponsors();
 // Featured Partner of the Week: rotates every Monday through Warrior and Orange sponsors
